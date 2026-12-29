@@ -1,0 +1,86 @@
+{
+  "splits": {
+    "train": {
+      "rows_initial": 25000,
+      "missing_text_rows": 0,
+      "empty_or_whitespace_text_rows": 0,
+      "missing_label_rows": 0,
+      "invalid_label_rows": 0,
+      "normalized_duplicate_groups": 92,
+      "rows_in_duplicate_groups": 188,
+      "same_label_duplicate_groups": 92,
+      "same_label_extra_rows": 96,
+      "conflicting_duplicate_groups": 0,
+      "conflicting_rows_excluded": 0,
+      "label_counts_initial": {
+        "0": 12500,
+        "1": 12500
+      }
+    },
+    "test": {
+      "rows_initial": 25000,
+      "missing_text_rows": 0,
+      "empty_or_whitespace_text_rows": 0,
+      "missing_label_rows": 0,
+      "invalid_label_rows": 0,
+      "normalized_duplicate_groups": 191,
+      "rows_in_duplicate_groups": 390,
+      "same_label_duplicate_groups": 191,
+      "same_label_extra_rows": 199,
+      "conflicting_duplicate_groups": 0,
+      "conflicting_rows_excluded": 0,
+      "label_counts_initial": {
+        "0": 12500,
+        "1": 12500
+      }
+    }
+  },
+  "normalized_cross_split_overlap_initial": {
+    "train/test": 123
+  },
+  "deduplication": {
+    "train_rows_initial": 25000,
+    "train_invalid_rows_removed": 0,
+    "same_label_duplicate_groups": 92,
+    "same_label_duplicate_rows_removed": 96,
+    "conflicting_duplicate_groups": 0,
+    "conflicting_rows_removed": 0,
+    "original_train_rows_matching_test": 123,
+    "original_train_unique_review_keys_matching_test": 123,
+    "unique_review_keys_overlapping_original_test": 123,
+    "train_rows_removed_due_to_test_overlap": 123,
+    "train_rows_final_before_split": 24781,
+    "test_rows_preserved": 25000,
+    "train_rows_removed_total": 219
+  },
+  "final_splits": {
+    "train": {
+      "rows": 22302,
+      "negative_0": 11103,
+      "positive_1": 11199
+    },
+    "validation": {
+      "rows": 2479,
+      "negative_0": 1234,
+      "positive_1": 1245
+    },
+    "test": {
+      "rows": 25000,
+      "negative_0": 12500,
+      "positive_1": 12500
+    }
+  },
+  "normalized_cross_split_overlap_after_processing": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "processing_policy": {
+    "duplicate_key": "strip leading/trailing whitespace and collapse consecutive whitespace; source text unchanged",
+    "conflicting_duplicate_groups": "all matching train rows excluded from supervised train pool",
+    "same_label_duplicate_groups": "keep one train row per normalized review",
+    "test_policy": "original test split preserved without filtering",
+    "seed": 42,
+    "max_length_used_for_saved_dataset": 384
+  }
+}

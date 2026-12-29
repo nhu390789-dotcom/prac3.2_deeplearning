@@ -1,0 +1,13 @@
+{
+  "dataset": "stanfordnlp/imdb",
+  "model": "distilbert-base-uncased",
+  "seed": 42,
+  "max_length": 384,
+  "tokenization_padding": false,
+  "training_collator": "DataCollatorWithPadding",
+  "split_sizes": {
+    "train": 22302,
+    "validation": 2479,
+    "test": 25000
+  }
+}

@@ -1,0 +1,3 @@
+Training review character-length skewness: 2.1710
+IQR upper fence: 2980 characters; rows above fence: 1,645.
+These long reviews are retained: an IQR flag is not evidence of invalid data.

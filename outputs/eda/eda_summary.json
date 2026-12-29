@@ -1,0 +1,64 @@
+{
+  "train": {
+    "rows": 22302,
+    "columns": [
+      "text",
+      "label"
+    ],
+    "features": {
+      "text": "Value('string')",
+      "label": "ClassLabel(names=['neg', 'pos'])"
+    },
+    "labels": {
+      "0": 11103,
+      "1": 11199
+    }
+  },
+  "validation": {
+    "rows": 2479,
+    "columns": [
+      "text",
+      "label"
+    ],
+    "features": {
+      "text": "Value('string')",
+      "label": "ClassLabel(names=['neg', 'pos'])"
+    },
+    "labels": {
+      "0": 1234,
+      "1": 1245
+    }
+  },
+  "test": {
+    "rows": 25000,
+    "columns": [
+      "text",
+      "label"
+    ],
+    "features": {
+      "text": "Value('string')",
+      "label": "ClassLabel(names=['neg', 'pos'])"
+    },
+    "labels": {
+      "0": 12500,
+      "1": 12500
+    }
+  },
+  "training_review_length_chars": {
+    "describe": {
+      "count": 22302.0,
+      "mean": 1326.5482916330375,
+      "std": 1003.7717212705727,
+      "min": 52.0,
+      "25%": 703.0,
+      "50%": 981.0,
+      "75%": 1614.0,
+      "max": 13704.0
+    },
+    "mean_word_count": 233.99582997040625,
+    "skewness": 2.170966673888994,
+    "iqr_upper_bound": 2980.5,
+    "above_iqr_upper_bound": 1645,
+    "note": "IQR flags are descriptive only; no reviews were removed based on length."
+  }
+}

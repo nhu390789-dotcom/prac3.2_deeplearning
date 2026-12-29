@@ -1,0 +1,15 @@
+{
+  "train_rows_initial": 25000,
+  "train_invalid_rows_removed": 0,
+  "same_label_duplicate_groups": 92,
+  "same_label_duplicate_rows_removed": 96,
+  "conflicting_duplicate_groups": 0,
+  "conflicting_rows_removed": 0,
+  "original_train_rows_matching_test": 123,
+  "original_train_unique_review_keys_matching_test": 123,
+  "unique_review_keys_overlapping_original_test": 123,
+  "train_rows_removed_due_to_test_overlap": 123,
+  "train_rows_final_before_split": 24781,
+  "test_rows_preserved": 25000,
+  "train_rows_removed_total": 219
+}

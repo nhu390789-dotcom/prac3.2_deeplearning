@@ -1,0 +1,11 @@
+torch
+transformers
+datasets
+evaluate
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+jupyterlab
+ipykernel

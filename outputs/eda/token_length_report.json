@@ -1,0 +1,31 @@
+{
+  "training_rows": 24781,
+  "comparison": [
+    {
+      "max_length": 256,
+      "reviews_over_limit": 10978,
+      "percent_reviews_over_limit": 44.30006860094427,
+      "tokens_removed_by_truncation": 2633381,
+      "percent_tokens_removed_from_uncapped_total": 33.82959161270838,
+      "mean_tokens_removed_per_review": 106.26613131027804
+    },
+    {
+      "max_length": 384,
+      "reviews_over_limit": 6148,
+      "percent_reviews_over_limit": 24.809329728420966,
+      "tokens_removed_by_truncation": 1573374,
+      "percent_tokens_removed_from_uncapped_total": 20.212266995946816,
+      "mean_tokens_removed_per_review": 63.49114240748961
+    }
+  ],
+  "length_statistics_including_special_tokens": {
+    "count": 24781.0,
+    "mean": 314.12182720632745,
+    "std": 234.39558795913374,
+    "min": 13.0,
+    "25%": 168.0,
+    "50%": 233.0,
+    "75%": 383.0,
+    "max": 3127.0
+  }
+}

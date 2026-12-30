@@ -4,3 +4,6 @@
 .venv/
 venv/
 data/raw/
+checkpoints/experiments/
+checkpoints/finetuned_model/*
+!checkpoints/finetuned_model/.gitkeep

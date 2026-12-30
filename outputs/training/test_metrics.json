@@ -1,0 +1,15 @@
+{
+  "selected_run_id": "C2-20261230T195114021373Z",
+  "test_samples": 500,
+  "subset_seed": 42,
+  "metrics": {
+    "test_loss": 0.30144453048706055,
+    "test_model_preparation_time": 0.0013,
+    "test_accuracy": 0.882,
+    "test_f1": 0.8808080808080808,
+    "test_runtime": 8.2362,
+    "test_samples_per_second": 60.708,
+    "test_steps_per_second": 7.649,
+    "epoch": 0
+  }
+}

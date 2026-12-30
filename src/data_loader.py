@@ -1,5 +1,6 @@
 from collections import Counter
 from pathlib import Path
+from random import Random
 
 from datasets import Dataset, DatasetDict, load_dataset, load_from_disk
 
@@ -7,8 +8,26 @@ from datasets import Dataset, DatasetDict, load_dataset, load_from_disk
 DATASET_NAME = "stanfordnlp/imdb"
 
 
-def load_imdb_dataset(raw_path: str | Path | None = None,
-                      save_raw_to: str | Path | None = None) -> DatasetDict:
+def select_balanced_subset(dataset: Dataset, size: int, seed: int) -> Dataset:
+    """Select equal numbers of the two labels with a reproducible row order."""
+    if size <= 0 or size % 2:
+        raise ValueError("Subset size must be positive and even")
+    indices_by_label = {0: [], 1: []}
+    for index, label in enumerate(dataset["label"]):
+        indices_by_label[label].append(index)
+    per_label = size // 2
+    if any(len(indices) < per_label for indices in indices_by_label.values()):
+        raise ValueError(f"Each label must have at least {per_label} rows")
+
+    rng = Random(seed)
+    selected = []
+    for indices in indices_by_label.values():
+        selected.extend(rng.sample(indices, per_label))
+    rng.shuffle(selected)
+    return dataset.select(selected)
+
+
+def load_imdb_dataset(raw_path: str | Path | None = None) -> DatasetDict:
     """Load IMDb from a local Hugging Face DatasetDict cache or from the Hub."""
     if raw_path is not None and Path(raw_path).exists():
         raw = load_from_disk(str(raw_path))
@@ -16,11 +35,6 @@ def load_imdb_dataset(raw_path: str | Path | None = None,
     else:
         raw = load_dataset(DATASET_NAME)
         print(f"Loaded raw dataset from Hugging Face: {DATASET_NAME}")
-        if save_raw_to is not None:
-            destination = Path(save_raw_to)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            raw.save_to_disk(str(destination))
-            print(f"Saved raw dataset to: {destination}")
     if not {"train", "test", "unsupervised"}.issubset(raw.keys()):
         raise ValueError(f"Unexpected IMDb splits: {list(raw.keys())}")
     for name in ("train", "test"):

@@ -72,18 +72,3 @@ def explore(dataset, output_dir: str | Path) -> dict:
     print("Length by label:\n", by_label)
     print(f"Length skewness={skew:.4f}; IQR upper fence={outlier_upper:.0f}; flagged={outliers:,} (retained)")
     return summary
-
-
-def report_source_text_overlap(dataset) -> dict:
-    """Report source-level repeated text while documenting split row membership."""
-    names = list(dataset.keys())
-    seen = {}
-    overlaps = {}
-    for index, name in enumerate(names):
-        current = set(dataset[name]["text"])
-        for prior in names[:index]:
-            overlaps[f"{prior}/{name}"] = len(current.intersection(seen[prior]))
-        seen[name] = current
-    print(f"Exact repeated review text overlap by split pair: {overlaps}")
-    print("Rows are partitioned by split indices; source-level text duplicates are reported, not silently removed.")
-    return overlaps

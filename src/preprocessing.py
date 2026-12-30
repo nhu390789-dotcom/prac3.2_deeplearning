@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from transformers import AutoTokenizer, DataCollatorWithPadding
 
+from .model_setup import MODEL_NAME
 
-MODEL_NAME = "distilbert-base-uncased"
 MAX_LENGTH = 384
 
 
@@ -105,3 +105,21 @@ def tokenize_splits(dataset, tokenizer, max_length: int = MAX_LENGTH):
 def make_data_collator(tokenizer):
     """Create dynamic per-batch padding for a downstream Trainer/DataLoader."""
     return DataCollatorWithPadding(tokenizer=tokenizer, padding=True, return_tensors="pt")
+
+
+def verify_dynamic_padding(train, tokenizer):
+    """Verify that a batch pads to its longest sequence."""
+    lengths = [len(ids) for ids in train["input_ids"]]
+    shortest = min(range(len(lengths)), key=lengths.__getitem__)
+    longest = max(range(len(lengths)), key=lengths.__getitem__)
+    if lengths[shortest] == lengths[longest]:
+        raise ValueError("Dynamic padding check requires different sequence lengths")
+    features = [
+        {key: train[i][key] for key in ("input_ids", "attention_mask", "label")}
+        for i in (shortest, longest)
+    ]
+    batch = make_data_collator(tokenizer)(features)
+    if batch["input_ids"].shape[1] != lengths[longest]:
+        raise ValueError("Dynamic padding check failed")
+    print(f"Dynamic padding verified: lengths={lengths[shortest]}/{lengths[longest]}, "
+          f"batch shape={tuple(batch['input_ids'].shape)}")

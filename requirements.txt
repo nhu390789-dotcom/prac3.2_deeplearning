@@ -2,6 +2,7 @@ torch
 transformers
 datasets
 evaluate
+accelerate>=1.1
 pandas
 numpy
 scikit-learn

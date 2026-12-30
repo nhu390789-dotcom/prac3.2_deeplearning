@@ -1,31 +1,32 @@
 {
-  "training_rows": 24781,
+  "training_rows": 22302,
   "comparison": [
     {
       "max_length": 256,
-      "reviews_over_limit": 10978,
-      "percent_reviews_over_limit": 44.30006860094427,
-      "tokens_removed_by_truncation": 2633381,
-      "percent_tokens_removed_from_uncapped_total": 33.82959161270838,
-      "mean_tokens_removed_per_review": 106.26613131027804
+      "reviews_over_limit": 9888,
+      "percent_reviews_over_limit": 44.336830777508744,
+      "tokens_removed_by_truncation": 2370271,
+      "percent_tokens_removed_from_uncapped_total": 33.8200002882219,
+      "mean_tokens_removed_per_review": 106.28064747556273
     },
     {
       "max_length": 384,
-      "reviews_over_limit": 6148,
-      "percent_reviews_over_limit": 24.809329728420966,
-      "tokens_removed_by_truncation": 1573374,
-      "percent_tokens_removed_from_uncapped_total": 20.212266995946816,
-      "mean_tokens_removed_per_review": 63.49114240748961
+      "reviews_over_limit": 5538,
+      "percent_reviews_over_limit": 24.831853645412966,
+      "tokens_removed_by_truncation": 1415124,
+      "percent_tokens_removed_from_uncapped_total": 20.191570536816137,
+      "mean_tokens_removed_per_review": 63.45278450363196
     }
   ],
   "length_statistics_including_special_tokens": {
-    "count": 24781.0,
-    "mean": 314.12182720632745,
-    "std": 234.39558795913374,
+    "count": 22302.0,
+    "mean": 314.2538337368846,
+    "std": 234.41192281099708,
     "min": 13.0,
     "25%": 168.0,
     "50%": 233.0,
     "75%": 383.0,
     "max": 3127.0
-  }
+  },
+  "analysis_split": "train_after_split"
 }

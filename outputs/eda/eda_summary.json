@@ -60,5 +60,9 @@
     "iqr_upper_bound": 2980.5,
     "above_iqr_upper_bound": 1645,
     "note": "IQR flags are descriptive only; no reviews were removed based on length."
+  },
+  "analysis_scope": {
+    "label_distribution": "Train, Validation and Test",
+    "review_length_statistics": "Train after split only"
   }
 }

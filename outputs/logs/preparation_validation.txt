@@ -1,10 +1,5 @@
-Preparation pipeline: SUCCESS
-Python: 3.13.17
-PyTorch: 2.16.0+cpu; CUDA available: False
-Dataset: stanfordnlp/imdb; unsupervised excluded; test rows preserved=25000
-Deduplication: {'train_rows_initial': 25000, 'train_invalid_rows_removed': 0, 'same_label_duplicate_groups': 92, 'same_label_duplicate_rows_removed': 96, 'conflicting_duplicate_groups': 0, 'conflicting_rows_removed': 0, 'original_train_rows_matching_test': 123, 'original_train_unique_review_keys_matching_test': 123, 'unique_review_keys_overlapping_original_test': 123, 'train_rows_removed_due_to_test_overlap': 123, 'train_rows_final_before_split': 24781, 'test_rows_preserved': 25000, 'train_rows_removed_total': 219}
+Notebook preparation: SUCCESS
+MAX_LENGTH=384; seed=42; model=distilbert-base-uncased
 Split sizes: {'train': 22302, 'validation': 2479, 'test': 25000}
-Normalized cross-split overlaps: {'train/validation': 0, 'train/test': 0, 'validation/test': 0}
-Token length comparison: [{'max_length': 256, 'reviews_over_limit': 10978, 'percent_reviews_over_limit': 44.30006860094427, 'tokens_removed_by_truncation': 2633381, 'percent_tokens_removed_from_uncapped_total': 33.82959161270838, 'mean_tokens_removed_per_review': 106.26613131027804}, {'max_length': 384, 'reviews_over_limit': 6148, 'percent_reviews_over_limit': 24.809329728420966, 'tokens_removed_by_truncation': 1573374, 'percent_tokens_removed_from_uncapped_total': 20.212266995946816, 'mean_tokens_removed_per_review': 63.49114240748961}]
-MAX_LENGTH used for saved datasets: 384; dynamic collator smoke check passed
-All tokenized splits saved and reloaded; no training or prediction performed.
+Normalized cross-split overlap: {'train/validation': 0, 'train/test': 0, 'validation/test': 0}
+All tokenized splits saved and reloaded; no training or prediction was run.

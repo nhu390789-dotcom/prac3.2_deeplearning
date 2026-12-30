@@ -47,16 +47,18 @@ Review Positive dài trung bình 1.345,01 ký tự; Negative dài trung bình 1.
 
 ### Phase 4 — Tokenizer và tokenization
 
-Tokenizer DistilBERT chuyển review thành token IDs và attention mask. Tokenizer giữ nguyên cách xử lý phù hợp với pretrained model; không lowercase thủ công, bỏ stopword, stemming hoặc lemmatization.
+Tokenizer DistilBERT chuyển review thành token IDs và attention mask. Tokenizer xử lý văn bản theo cách phù hợp với pretrained model; không lowercase thủ công, bỏ stopwords, stemming hoặc lemmatization.
 
-Token length được đo trên 24.781 review trong pool Train đã deduplicate, trước khi chia tập. Thống kê bao gồm special tokens:
+Token length được đo trên **22.302 review của tập Train sau khi chia**. Thống kê bao gồm special tokens:
 
 | MAX_LENGTH | Review vượt giới hạn | Tỷ lệ review | Token bị cắt | Tỷ lệ token bị cắt |
 |---:|---:|---:|---:|---:|
-| 256 | 10.978 / 24.781 | 44,300% | 2.633.381 | 33,830% |
-| 384 | 6.148 / 24.781 | 24,809% | 1.573.374 | 20,212% |
+| 256 | 9.888 / 22.302 | 44,337% | 2.370.271 | 33,820% |
+| 384 | 5.538 / 22.302 | 24,832% | 1.415.124 | 20,192% |
 
-Token bị cắt là tổng `max(token_length - MAX_LENGTH, 0)`. Dataset đã lưu hiện dùng **MAX_LENGTH=384**. Tokenization không padding cố định; nhiệm vụ 2 nên dùng `DataCollatorWithPadding` để padding động theo batch.
+Token bị cắt là tổng `max(token_length - MAX_LENGTH, 0)` trên tập Train. Project chọn **MAX_LENGTH=384** cho preprocessing vì trong hai mức đã so sánh, 384 giữ lại nhiều ngữ cảnh review hơn: tỷ lệ review vượt giới hạn giảm từ 44,337% xuống 24,832%. Đánh đổi là chuỗi dài hơn có thể tăng bộ nhớ và thời gian tính toán. Hai mức này chỉ là các cấu hình đã được phân tích, không chứng minh 384 là tối ưu hay cho accuracy cao hơn; điều đó cần được kiểm nghiệm trong giai đoạn fine-tuning.
+
+Tokenization không padding cố định. Nhiệm vụ fine-tuning dùng `DataCollatorWithPadding` để padding động theo batch.
 
 ### Phase 5 — Split và lưu dữ liệu
 

@@ -76,11 +76,9 @@
     "validation/test": 0
   },
   "processing_policy": {
-    "duplicate_key": "strip leading/trailing whitespace and collapse consecutive whitespace; source text unchanged",
-    "conflicting_duplicate_groups": "all matching train rows excluded from supervised train pool",
-    "same_label_duplicate_groups": "keep one train row per normalized review",
-    "test_policy": "original test split preserved without filtering",
     "seed": 42,
-    "max_length_used_for_saved_dataset": 384
+    "max_length_used_for_saved_dataset": 384,
+    "test_policy": "original test split preserved without filtering",
+    "duplicate_key": "whitespace normalized for matching only; original review text retained"
   }
 }

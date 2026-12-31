@@ -1,0 +1,8 @@
+configuration,train_seconds,validation_accuracy_pct
+A,95.43,89.25
+B,186.83,91.25
+C1,92.98,88.75
+C2,95.24,90.00
+C3,96.22,89.00
+D1,90.28,87.00
+D2,102.52,88.25

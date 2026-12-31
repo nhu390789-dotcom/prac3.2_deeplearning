@@ -19,8 +19,8 @@ def compute_metrics(prediction):
     }
 
 
-def evaluate_test(model_dir: Path, dataset, tokenizer, batch_size: int):
-    """Evaluate a saved checkpoint on the test split."""
+def make_test_trainer(model_dir: Path, tokenizer, batch_size: int):
+    """Load a saved checkpoint for test evaluation or prediction."""
     evaluator = Trainer(
         model=AutoModelForSequenceClassification.from_pretrained(str(model_dir)),
         args=TrainingArguments(
@@ -35,6 +35,12 @@ def evaluate_test(model_dir: Path, dataset, tokenizer, batch_size: int):
         compute_metrics=compute_metrics,
     )
     evaluator.remove_callback(PrinterCallback)
+    return evaluator
+
+
+def evaluate_test(model_dir: Path, dataset, tokenizer, batch_size: int):
+    """Evaluate a saved checkpoint on the test split."""
+    evaluator = make_test_trainer(model_dir, tokenizer, batch_size)
     print(f"Đánh giá trên {len(dataset)} review IMDb…", flush=True)
     return evaluator.evaluate(dataset, metric_key_prefix="test")
 

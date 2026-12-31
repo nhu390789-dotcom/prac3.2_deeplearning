@@ -168,29 +168,3 @@ Validation accuracy **88.25%**, F1 **0.8779**, thời gian train **102.52 giây*
 **Validation cuối epoch (bước 500)** — loss **0.3958**, accuracy **88.25%**, F1 **0.8779**.
 
 </details>
-
-
-
-
-
-## C2
-
-Learning rate `3e-5`, batch train 8, 1 epoch.
-
-Validation accuracy **90.00%**, F1 **0.8969**, thời gian train **99.51 giây**. Train loss **0.4200**, validation loss **0.2812**.
-
-Cấu hình C2 đã chọn dựa trên validation.
-
-<details>
-<summary>Xem loss và kết quả theo tiến độ</summary>
-
-| Bước | Epoch | Train loss | Validation loss | Validation accuracy | Validation F1 |
-|---:|---:|---:|---:|---:|---:|
-| 50 | 0.2 | 0.6350 | — | — | — |
-| 100 | 0.4 | 0.3998 | — | — | — |
-| 150 | 0.6 | 0.3646 | — | — | — |
-| 200 | 0.8 | 0.3786 | — | — | — |
-| 250 | 1 | 0.3220 | — | — | — |
-| 250 | 1 | — | 0.2812 | 90.00% | 0.8969 |
-
-</details>
